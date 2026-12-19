@@ -14,15 +14,17 @@ Ala is an independent music app by [Ak](https://github.com/akhilbehara999), buil
 - **Inside a language**, swipe through trending tracks, new releases, and albums. Scroll below the albums to play a ranked queue of up to 100 tracks. Rankings follow music search results and vary with catalog availability.
 - **Playback** includes background listening, synced lyrics, offline downloads, and a sleep timer inherited from the upstream projects.
 
-## Install on Android
+## Download for Android
+
+[**Ala 1.0.0 · Preview 1**](https://github.com/akhilbehara999/Ala/releases/tag/ala-1.0.0-preview.1) · Android 7.0 or later
 
 Choose the APK that matches your device. Open the downloaded file and follow Android’s installation prompts.
 
 | APK | Device |
 | --- | --- |
-| `Ala-arm64-v8a.apk` | Most modern Android phones and tablets |
-| `Ala-armeabi-v7a.apk` | Older 32-bit ARM devices |
-| `Ala-x86_64.apk` | 64-bit Intel or AMD Android emulators and compatible devices |
+| [Ala-arm64-v8a.apk](https://github.com/akhilbehara999/Ala/releases/download/ala-1.0.0-preview.1/Ala-arm64-v8a.apk) | Most modern Android phones and tablets |
+| [Ala-armeabi-v7a.apk](https://github.com/akhilbehara999/Ala/releases/download/ala-1.0.0-preview.1/Ala-armeabi-v7a.apk) | Older 32-bit ARM devices |
+| [Ala-x86_64.apk](https://github.com/akhilbehara999/Ala/releases/download/ala-1.0.0-preview.1/Ala-x86_64.apk) | 64-bit Intel or AMD Android emulators and compatible devices |
 
 These preview builds use the package ID `com.ala.app.debug`. Android requires a matching signing certificate for in-place updates. The native Opus extension is bundled on ARM devices only.
 
