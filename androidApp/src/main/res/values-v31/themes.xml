@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Metrolist.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/startup_background</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@null</item>
+        <item name="windowSplashScreenBackground">@color/ala_icon_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ala_splash_icon</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/ala_splash_credit</item>
         <item name="postSplashScreenTheme">@style/Theme.Metrolist</item>
     </style>
 </resources>

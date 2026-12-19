@@ -1,11 +1,11 @@
 //
 // Config.xcconfig
-// Meld iOS App Scaffold Configuration
+// Ala iOS App Scaffold Configuration
 //
 
-PRODUCT_NAME = Meld
-PRODUCT_BUNDLE_IDENTIFIER = com.meld.app
-METROLIST_APP_GROUP_ID = group.com.meld.app
+PRODUCT_NAME = Ala
+PRODUCT_BUNDLE_IDENTIFIER = com.ala.app
+METROLIST_APP_GROUP_ID = group.com.ala.app
 CODE_SIGN_ENTITLEMENTS = Configuration/iosApp.entitlements
 INFOPLIST_PREPROCESS = YES
 INFOPLIST_PREFIX_HEADER = $(DERIVED_FILE_DIR)/MetrolistVersion.h

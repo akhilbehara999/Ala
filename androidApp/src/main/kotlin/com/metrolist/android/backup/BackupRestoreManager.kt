@@ -341,7 +341,7 @@ class BackupRestoreManager(
                     } ?: error("Could not open backup")
 
                     if (!foundDb && !foundSettings && !foundLegacySettings && aliasJson == null) {
-                        error("Backup does not contain Meld data")
+                        error("Backup does not contain Ala data")
                     }
                     check(!stagedWal.exists() || foundDb) { "Backup WAL has no database" }
                     manifest?.requireSupportedFormat()

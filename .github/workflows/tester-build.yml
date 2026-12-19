@@ -47,7 +47,7 @@ jobs:
       run-verification: false
       variant: release
       upload-artifact: true
-      artifact-name: meld-android
+      artifact-name: ala-android
       require-signing: true
     secrets:
       KEYSTORE_PATH: ${{ secrets.KEYSTORE_PATH || secrets.KEYSTORE }}

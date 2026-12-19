@@ -2,7 +2,7 @@
 
 ## Requirements and download
 
-Use Android 7 or later, API 24. Download the universal `Meld.apk` from [Meld's releases](README.md#get-the-package). The app ID is `com.meld.app`, so it updates earlier Meld releases in place and installs beside Metrolist without touching it; debug builds use `com.meld.app.debug`.
+Use Android 7 or later, API 24. Download the universal `Meld.apk` from [Meld's releases](README.md#get-the-package). The app ID is `com.ala.app`, so it updates earlier Meld releases in place and installs beside Metrolist without touching it; debug builds use `com.ala.app.debug`.
 
 Meld is not on Google Play, F-Droid, IzzyOnDroid or OpenAPK. To follow releases from a store-like app, add the repository to [Obtainium](https://github.com/ImranR98/Obtainium) by its address, `https://github.com/FrancescoGrazioso/Meld`.
 

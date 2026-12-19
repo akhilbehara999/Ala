@@ -795,14 +795,14 @@ private suspend fun startupRuntimeAvailable(): Boolean {
         if (error !is Exception && error !is LinkageError) throw error
         val location = System.getProperty("java.io.tmpdir")
         val message =
-            "Meld cannot initialize its native runtime or temporary storage.\n\n" +
+            "Ala cannot initialize its native runtime or temporary storage.\n\n" +
                 "Location: $location\n" +
                 "Error: ${error.message ?: error::class.simpleName}\n\n" +
-                "Free disk space or adjust the temporary directory, then restart Meld."
+                "Free disk space or adjust the temporary directory, then restart Ala."
         System.err.println(message)
         error.printStackTrace(System.err)
         withTimeoutOrNull(3_000L) { startup.windowShown.await() }
-        showStartupErrorDialog(message, "Meld startup error")
+        showStartupErrorDialog(message, "Ala startup error")
         false
     } finally {
         probe?.let { val _ = runCatching { Files.deleteIfExists(it) } }
@@ -811,8 +811,7 @@ private suspend fun startupRuntimeAvailable(): Boolean {
 
 private fun configureLinuxWindowIdentity() {
     if (!OsUtil.isLinux) return
-    // Meld: not "Meld", the class of the windows of GNOME's diff tool, which would take them under its icon.
-    System.setProperty("awt.app.id", "meld-music")
+    System.setProperty("awt.app.id", "ala-music")
     if (WaylandScale.isNativeWaylandActive()) return
     val _ =
         runCatching {
@@ -821,7 +820,7 @@ private fun configureLinuxWindowIdentity() {
             if (toolkit.javaClass.name != "sun.awt.X11.XToolkit") return@runCatching
             toolkit.javaClass.getDeclaredField("awtAppClassName").apply {
                 isAccessible = true
-                set(null, "meld-music")
+                set(null, "ala-music")
             }
         }
 }
@@ -1061,7 +1060,7 @@ private fun runDesktopApp(args: Array<String>) {
         DesktopUrlHandler.handleUrl(url)
     }
     if (!settings.desktopOnboardingInitialized) {
-        settings.desktopOnboardingComplete = File(XdgUtils.getXdgDataHome(), "meld/metrolist.db").isFile
+        settings.desktopOnboardingComplete = File(XdgUtils.getXdgDataHome(), "ala/metrolist.db").isFile
         settings.desktopOnboardingInitialized = true
     }
     if (isCrashReportingAvailable()) {
@@ -1086,7 +1085,7 @@ private fun runDesktopApp(args: Array<String>) {
     flushDesktopCredentialWarnings()
     startup.trace("settings")
 
-    AppLogger.info("Main", "Meld starting up")
+    AppLogger.info("Main", "Ala starting up")
     AppLogger.info("Main", "OS: ${OsUtil.name}")
     val javaVersion = Runtime.version()
     AppLogger.info(
@@ -1451,7 +1450,7 @@ private fun runDesktopApp(args: Array<String>) {
             }
         }
 
-        val appTitle = if (BuildConfig.DEBUG) "Meld Debug" else "Meld"
+        val appTitle = if (BuildConfig.DEBUG) "Ala Debug" else "Ala"
         val windowTitle =
             if (backendReady) {
                 PlayerState.currentTrack?.takeIf { it.title.isNotBlank() }?.let { track ->

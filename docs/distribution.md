@@ -16,7 +16,7 @@ Desktop CI packages use the [FFmpeg Actions cache](build-performance.md#ffmpeg-c
 
 `reusable-windows-manager.yml` builds `meld-installer-windows-x64-VERSION.exe`. It is upstream's manager, [MetrolistGroup/MetrolistManager](https://github.com/MetrolistGroup/MetrolistManager) at a pinned commit, with Meld's names put in before the build by `scripts/rebrand_windows_manager.py`, and bound to one release: it downloads `Meld-Desktop-Windows.zip` from the tag of its own version in this repository.
 
-What it writes is what the desktop app reads before it offers an update (`DesktopUpdateManager.kt`): the registry key `HKCU\Software\Meld\Desktop`, `manager\install.json` with the app ID `com.meld.desktop`, and `app\Meld.exe` under `%LOCALAPPDATA%\Programs\Meld`. The script fails when one of those names is no longer where it was in the manager's source, which is what a newer pin has to be checked against. `--purge-data` removes Meld's data only.
+What it writes is what the desktop app reads before it offers an update (`DesktopUpdateManager.kt`): the registry key `HKCU\Software\Meld\Desktop`, `manager\install.json` with the app ID `com.ala.desktop`, and `app\Meld.exe` under `%LOCALAPPDATA%\Programs\Meld`. The script fails when one of those names is no longer where it was in the manager's source, which is what a newer pin has to be checked against. `--purge-data` removes Meld's data only.
 
 The workflow runs the manager's tests, validates the packaged ZIP, and installs, repairs and uninstalls it on the runner. A tester build of every platform runs it too; its artifact there installs nothing, because no release of that version exists to download from.
 
@@ -79,7 +79,7 @@ Verify login, Secret Service, audio and desktop integration on both Linux archit
 
 ## Flatpak
 
-Meld is not on Flathub or flatpark. The source manifest, [`flatpak/com.meld.desktop.yaml`](../flatpak/com.meld.desktop.yaml), is for a local build.
+Meld is not on Flathub or flatpark. The source manifest, [`flatpak/com.ala.desktop.yaml`](../flatpak/com.ala.desktop.yaml), is for a local build.
 
 It builds the committed `main` branch of the local checkout with Gradle and network access (`make flatpak-bundle`). It pins Temurin 25.0.5.1+2 for x64 and ARM64, with the vendor's SHA-256 checksums. The JDK stays unstripped because jlink rejects modified JDK libraries. It uses GNOME 51.
 

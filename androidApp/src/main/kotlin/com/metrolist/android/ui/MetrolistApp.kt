@@ -162,6 +162,7 @@ import androidx.navigationevent.compose.rememberNavigationEventDispatcherOwner
 import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.meld.android.spotify.spotifyEntries
+import com.meld.discovery.LanguagesScreen
 import com.meld.spotify.ui.SpotifyPlaylistPickerHost
 import com.metrolist.android.App
 import com.metrolist.android.BuildConfig
@@ -266,6 +267,7 @@ import com.metrolist.shared.generated.resources.Res
 import com.metrolist.shared.generated.resources.action_login
 import com.metrolist.shared.generated.resources.action_not_now
 import com.metrolist.shared.generated.resources.added_songs_to_playlist
+import com.metrolist.shared.generated.resources.ala_languages
 import com.metrolist.shared.generated.resources.back
 import com.metrolist.shared.generated.resources.cancel
 import com.metrolist.shared.generated.resources.continue_playback_message
@@ -348,6 +350,7 @@ import com.metrolist.shared.ui.mobile.rememberSongsPlaylistAdder
 import com.metrolist.shared.ui.navigation.AdaptiveFormFactor
 import com.metrolist.shared.ui.navigation.AdaptiveHeightBreakpoint
 import com.metrolist.shared.ui.navigation.DesktopContentMaxWidth
+import com.metrolist.shared.ui.navigation.LanguagesScreenRoute
 import com.metrolist.shared.ui.navigation.LocalAlbumArtworkSource
 import com.metrolist.shared.ui.navigation.LocalContentObscured
 import com.metrolist.shared.ui.navigation.LocalFloatingNavBar
@@ -496,7 +499,7 @@ fun MetrolistApp(
             onRejectPairing = AndroidDeviceConnect.manager::rejectPairing,
         )
         val initialStartRoute = remember { resolveAndPersistStartupScreen() }
-        val topLevelRoutes = remember { setOf(Screen.Home, Screen.Search, Screen.Library, Screen.EasterEgg) }
+        val topLevelRoutes = remember { setOf(Screen.Home, Screen.Search, Screen.Library, LanguagesScreenRoute, Screen.EasterEgg) }
         val navigationState =
             key(navigationSaveKey) {
                 rememberNavigationState(
@@ -854,7 +857,7 @@ fun MetrolistApp(
         val immersiveContent = remember { mutableStateOf(false) }
         val shouldRenderMiniPlayer = shouldShowMiniPlayer && !shouldHideMiniPlayerForIme
 
-        val topLevelScreens = remember { setOf(Screen.Home, Screen.Library, Screen.EasterEgg) }
+        val topLevelScreens = remember { setOf(Screen.Home, Screen.Library, LanguagesScreenRoute, Screen.EasterEgg) }
         val shouldShowTopBar =
             navigationState.topLevelRoute in topLevelScreens && currentRoute in topLevelScreens
 
@@ -1545,6 +1548,10 @@ fun MetrolistApp(
 
                                                                 Screen.Library -> {
                                                                     stringResource(Res.string.filter_library)
+                                                                }
+
+                                                                LanguagesScreenRoute -> {
+                                                                    stringResource(Res.string.ala_languages)
                                                                 }
 
                                                                 Screen.EasterEgg -> {
@@ -2566,7 +2573,7 @@ fun resolveAndPersistStartupScreen(): Screen {
 
 fun NavKey.isVisibleNavigationScreen(): Boolean =
     when (this) {
-        Screen.Home, Screen.Search, Screen.Library, Screen.EasterEgg -> true
+        Screen.Home, Screen.Search, Screen.Library, LanguagesScreenRoute, Screen.EasterEgg -> true
         else -> false
     }
 
@@ -2610,6 +2617,13 @@ fun getEntryProvider(
                     navigator.navigate(Screen.HomeSection(shelf.pageKey, shelf.title, shelf.toHomeSection()))
                 },
                 scrollToTopEvents = homeScrollToTopEvents,
+            )
+        }
+
+        entry<LanguagesScreenRoute>(metadata = navTabMetadata) {
+            LanguagesScreen(
+                onNavigateToAlbum = { navigator.navigate(Screen.Album(it)) },
+                onNavigateToArtist = { navigator.navigate(Screen.Artist(it)) },
             )
         }
 

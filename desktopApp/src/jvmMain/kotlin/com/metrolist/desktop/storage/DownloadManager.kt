@@ -287,7 +287,7 @@ object DownloadManager {
         get() = getDownloadDir()
 
     private val downloadMetadataFile: File by lazy {
-        val dir = File(XdgUtils.getXdgStateHome(), "meld").also { check(it.mkdirs() || it.isDirectory) }
+        val dir = File(XdgUtils.getXdgStateHome(), "ala").also { check(it.mkdirs() || it.isDirectory) }
         File(dir, "downloads.json")
     }
 

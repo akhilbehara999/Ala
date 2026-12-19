@@ -39,9 +39,9 @@ import java.nio.file.StandardCopyOption
 import java.security.MessageDigest
 
 object DesktopUpdateManager {
-    private const val API_BASE = "https://api.github.com/repos/FrancescoGrazioso/Meld"
-    internal const val RELEASES_URL = "$API_BASE/releases?per_page=50"
-    private const val REGISTRY_PATH = "Software\\Meld\\Desktop"
+    private val API_BASE = "https://api.github.com/repos/${BuildConfig.ALA_RELEASE_REPOSITORY}"
+    internal val RELEASES_URL = "$API_BASE/releases?per_page=50"
+    private const val REGISTRY_PATH = "Software\\Ala\\Desktop"
     private const val MAX_MANAGER_BYTES = 128L * 1024 * 1024
 
     private val client = sharedOkHttpClient
@@ -60,6 +60,7 @@ object DesktopUpdateManager {
     suspend fun checkForRecovery(): Result<RecoveryRelease?> =
         withContext(Dispatchers.IO) {
             runCatching {
+                if (BuildConfig.ALA_RELEASE_REPOSITORY.isEmpty()) return@runCatching null
                 val releasesJson = getReleaseJson(RELEASES_URL)
                 // A crash offers the nightly even on the stable channel, since it may already carry the fix.
                 (findUpdate(releasesJson, BuildConfig.APP_VERSION) ?: newNightly(parseReleases(releasesJson), confirm = false))
@@ -76,6 +77,7 @@ object DesktopUpdateManager {
     suspend fun check(): Result<List<GitHubDesktopRelease>> =
         withContext(Dispatchers.IO) {
             runCatching {
+                if (BuildConfig.ALA_RELEASE_REPOSITORY.isEmpty()) return@runCatching emptyList<GitHubDesktopRelease>()
                 Settings.shared.lastUpdateCheckAttemptTimestamp = System.currentTimeMillis()
                 val releases = parseReleases(getReleaseJson(RELEASES_URL))
                 currentCoroutineContext().ensureActive()
@@ -88,11 +90,11 @@ object DesktopUpdateManager {
     suspend fun cachedReleases(): List<GitHubDesktopRelease> =
         withContext(Dispatchers.IO) {
             runCatching {
-                if (Settings.shared.updateCacheSource != "desktop-github-releases-meld-v1") {
+                if (Settings.shared.updateCacheSource != "desktop-ala-github:${BuildConfig.ALA_RELEASE_REPOSITORY}") {
                     Settings.shared.cachedUpdateReleasesJson = ""
                     Settings.shared.lastUpdateCheckTimestamp = 0L
                     Settings.shared.lastUpdateCheckAttemptTimestamp = 0L
-                    Settings.shared.updateCacheSource = "desktop-github-releases-meld-v1"
+                    Settings.shared.updateCacheSource = "desktop-ala-github:${BuildConfig.ALA_RELEASE_REPOSITORY}"
                 }
                 parseReleases(Settings.shared.cachedUpdateReleasesJson)
             }.getOrDefault(emptyList())
@@ -144,11 +146,11 @@ object DesktopUpdateManager {
         withContext(Dispatchers.IO) {
             mutableDownloadProgress.value = null
             runCatching {
-                val root = checkNotNull(installationRoot()) { "Meld installation was not found" }.root
+                val root = checkNotNull(installationRoot()) { "Ala installation was not found" }.root
                 val release = getRelease("$API_BASE/releases/tags/v$version")
                 val errorMsg = getString(Res.string.update_not_published_stable)
                 check(release.tagName == "v$version" && release.canInstall(registeredInstallation = true)) { errorMsg }
-                val expectedName = "meld-installer-windows-x64-$version.exe"
+                val expectedName = "ala-installer-windows-x64-$version.exe"
                 val asset =
                     checkNotNull(release.installer) {
                         "Release v$version does not contain $expectedName"
@@ -159,8 +161,8 @@ object DesktopUpdateManager {
 
                 val managerDirectory = root.resolve("manager")
                 Files.createDirectories(managerDirectory)
-                val partial = managerDirectory.resolve("MeldManager.new.exe")
-                val destination = managerDirectory.resolve("MeldManager.exe")
+                val partial = managerDirectory.resolve("AlaManager.new.exe")
+                val destination = managerDirectory.resolve("AlaManager.exe")
                 Files.deleteIfExists(partial)
                 try {
                     download(asset, partial, expectedDigest)
@@ -198,7 +200,7 @@ object DesktopUpdateManager {
                 .url(url)
                 .header("Accept", "application/vnd.github+json")
                 .header("X-GitHub-Api-Version", "2026-03-10")
-                .header("User-Agent", "Meld-Desktop/${BuildConfig.APP_VERSION}")
+                .header("User-Agent", "Ala-Desktop/${BuildConfig.APP_VERSION}")
                 .build()
         return client.newCall(request).execute().use { response ->
             check(response.isSuccessful) { "GitHub returned ${response.code}" }
@@ -215,7 +217,7 @@ object DesktopUpdateManager {
             Request
                 .Builder()
                 .url(asset.downloadUrl)
-                .header("User-Agent", "Meld-Desktop/${BuildConfig.APP_VERSION}")
+                .header("User-Agent", "Ala-Desktop/${BuildConfig.APP_VERSION}")
                 .build()
         val call = client.newCall(request)
         activeDownload = call
@@ -255,10 +257,10 @@ object DesktopUpdateManager {
                     "Version",
                 )
             val marker = json.decodeFromString<DesktopInstallMarker>(Files.readString(root.resolve("manager/install.json")))
-            check(marker.schema == 1 && marker.appId == "com.meld.desktop" && marker.version == registeredVersion) {
-                "Meld installation metadata is invalid"
+            check(marker.schema == 1 && marker.appId == "com.ala.desktop" && marker.version == registeredVersion) {
+                "Ala installation metadata is invalid"
             }
-            check(Files.isRegularFile(root.resolve("app/Meld.exe"))) { "Meld installation is incomplete" }
+            check(Files.isRegularFile(root.resolve("app/Ala.exe"))) { "Ala installation is incomplete" }
             check(
                 isRunningRegisteredDesktop(
                     root,
@@ -310,10 +312,10 @@ data class GitHubDesktopRelease(
                     }
             }
     val installer: GitHubDesktopAsset?
-        get() = assets.singleOrNull { it.name == "meld-installer-windows-x64-$version.exe" }
+        get() = assets.singleOrNull { it.name == "ala-installer-windows-x64-$version.exe" }
     val url: String get() =
         nightlyAsset?.takeIf { isNightly }?.downloadUrl
-            ?: "https://github.com/FrancescoGrazioso/Meld/releases/tag/$tagName"
+            ?: "https://github.com/${BuildConfig.ALA_RELEASE_REPOSITORY}/releases/tag/$tagName"
 
     internal fun canInstall(registeredInstallation: Boolean): Boolean =
         registeredInstallation && !draft && !prerelease && ReleaseVersion.parse(version)?.prerelease?.isEmpty() == true
@@ -353,7 +355,7 @@ private data class DesktopInstallation(
 internal fun isRunningRegisteredDesktop(
     root: Path,
     command: String?,
-): Boolean = command != null && runCatching { Files.isSameFile(root.resolve("app/Meld.exe"), Path.of(command)) }.getOrDefault(false)
+): Boolean = command != null && runCatching { Files.isSameFile(root.resolve("app/Ala.exe"), Path.of(command)) }.getOrDefault(false)
 
 internal suspend fun copyVerifiedUpdate(
     input: InputStream,

@@ -268,7 +268,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.meld.app"
+        applicationId = "com.ala.app"
         minSdk = 24
         targetSdk = 37
         versionCode = 38
@@ -278,7 +278,16 @@ android {
         vectorDrawables.useSupportLibrary = true
 
         buildConfigField("Long", "DISCORD_APP_ID", "1577777194028114022L")
-        buildConfigField("Boolean", "UPDATER_ENABLED", "true")
+        val alaReleaseRepository =
+            providers
+                .gradleProperty("alaReleaseRepository")
+                .orElse(providers.environmentVariable("GITHUB_REPOSITORY"))
+                .orNull
+                .orEmpty()
+        val hasAlaReleases =
+            alaReleaseRepository.matches(Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")) &&
+                !alaReleaseRepository.equals("FrancescoGrazioso/Meld", ignoreCase = true)
+        buildConfigField("Boolean", "UPDATER_ENABLED", hasAlaReleases.toString())
         buildConfigField("String", "BUNDLED_LANGUAGE_TAGS", "\"${bundledLanguageTags.joinToString(",")}\"")
     }
 
@@ -309,7 +318,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             ndk.debugSymbolLevel = "FULL"
-            manifestPlaceholders["appLabel"] = "Meld"
+            manifestPlaceholders["appLabel"] = "Ala"
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -331,8 +340,17 @@ android {
             matchingFallbacks += "release"
         }
         debug {
+            val alaAbi = providers.gradleProperty("alaAbi").getOrElse("arm64-v8a")
+            require(alaAbi in setOf("arm64-v8a", "armeabi-v7a", "x86_64")) { "Unsupported Ala ABI: $alaAbi" }
+            ndk.abiFilters.add(alaAbi)
+            if (providers.gradleProperty("alaOptimized").isPresent) {
+                isDebuggable = false
+                isMinifyEnabled = true
+                isShrinkResources = true
+                proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            }
             applicationIdSuffix = ".debug"
-            manifestPlaceholders["appLabel"] = "Meld Debug"
+            manifestPlaceholders["appLabel"] = "Ala Debug"
         }
     }
 

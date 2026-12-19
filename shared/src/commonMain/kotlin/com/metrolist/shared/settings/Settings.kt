@@ -10,10 +10,10 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.metrolist.shared.BuildConfig
 import com.meld.migration.LEGACY_MELD_SPOTIFY_COOKIE_KEY
 import com.meld.migration.mapLegacyMeldSettings
 import com.meld.migration.migrateLegacyMeldSettings
+import com.metrolist.shared.BuildConfig
 import com.metrolist.shared.api.lyrics.AiProviderPresets
 import com.metrolist.shared.auth.hasSupportedYouTubeAuthCookie
 import com.metrolist.shared.backup.AutoBackupFrequency
@@ -21,6 +21,8 @@ import com.metrolist.shared.constants.ActiveLyricsAboveArtworkKey
 import com.metrolist.shared.constants.ActiveLyricsTextPositionKey
 import com.metrolist.shared.constants.AiSlopBlocklistCacheKey
 import com.metrolist.shared.constants.AiSlopBlocklistUpdatedAtKey
+import com.metrolist.shared.constants.AlaDiscoveredSongLanguagesKey
+import com.metrolist.shared.constants.AlaRecentLanguagesKey
 import com.metrolist.shared.constants.AlbumFilter
 import com.metrolist.shared.constants.AlbumFilterKey
 import com.metrolist.shared.constants.AndroidActiveFontIdKey
@@ -719,6 +721,8 @@ class Settings(
     var queuedYouTubeHistoryJson by preference(QueuedYouTubeHistoryJsonKey, "")
     var downloadQueueJson by preference(DownloadQueueJsonKey, "")
     var defaultOpenTab by preference(DefaultOpenTabKey, "HOME")
+    var alaRecentLanguages by preference(AlaRecentLanguagesKey, "")
+    var alaDiscoveredSongLanguages by preference(AlaDiscoveredSongLanguagesKey, "{}")
     var showBottomNavHome by preference(ShowBottomNavHomeKey, true)
     var showBottomNavSearch by preference(ShowBottomNavSearchKey, true)
     var showBottomNavLibrary by preference(ShowBottomNavLibraryKey, true)
@@ -780,7 +784,7 @@ class Settings(
     var discordButton1Text by preference("Listen on YouTube Music")
     var discordButton1Url by preference("{song.url}")
     var discordButton2Enabled by preference(true)
-    var discordButton2Text by preference("Visit Meld")
+    var discordButton2Text by preference("Visit Ala")
     var discordButton2Url by preference("https://github.com/FrancescoGrazioso/Meld")
     var discordUsername by preference("")
     var discordName by preference("")

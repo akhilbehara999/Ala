@@ -57,7 +57,7 @@ def environment(profile):
         path = profile / kind.lower()
         path.mkdir(exist_ok=True)
         env[f"XDG_{kind}_HOME"] = str(path)
-    config = profile / "config/meld/settings.properties"
+    config = profile / "config/ala/settings.properties"
     config.parent.mkdir(exist_ok=True)
     if not config.exists():
         config.write_text("desktopOnboardingComplete=true\ndesktopOnboardingInitialized=true\n"
@@ -148,7 +148,7 @@ def window_image(connection):
 
 def release_options(config, profile):
     cache = profile / "cache/meld"
-    logs = profile / "state/meld/logs"
+    logs = profile / "state/ala/logs"
     cache.mkdir(parents=True, exist_ok=True)
     logs.mkdir(parents=True, exist_ok=True)
     variables = {"APPDIR": str(config.resolve().parent), "METROLIST_CDS_CACHE": str(cache),

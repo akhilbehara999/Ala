@@ -130,7 +130,7 @@ input_path = "~/.config/matugen/templates/metrolist.properties"
 output_path = "~/.config/metrolist/matugen.properties"
 ```
 
-The output path follows `XDG_CONFIG_HOME` on every platform, like `settings.properties`. Flatpak reads `~/.var/app/com.meld.desktop/config/metrolist/matugen.properties`. Run `matugen image /path/to/wallpaper`; the app reloads the file when Matugen rewrites it. A file with a missing or malformed color is logged and ignored, keeping the last valid palette. Deleting the file restores the normal theme.
+The output path follows `XDG_CONFIG_HOME` on every platform, like `settings.properties`. Flatpak reads `~/.var/app/com.ala.desktop/config/metrolist/matugen.properties`. Run `matugen image /path/to/wallpaper`; the app reloads the file when Matugen rewrites it. A file with a missing or malformed color is logged and ignored, keeping the last valid palette. Deleting the file restores the normal theme.
 
 ## Display density
 
@@ -225,7 +225,7 @@ Linux cannot validate DMG packaging or Rosetta. Before release, inspect Finder b
 
 ### Flatpak
 
-The local manifest is `flatpak/com.meld.desktop.yaml`, with app ID `com.meld.desktop`. It builds the committed `main` branch with its submodules, so commit changes before building.
+The local manifest is `flatpak/com.ala.desktop.yaml`, with app ID `com.ala.desktop`. It builds the committed `main` branch with its submodules, so commit changes before building.
 
 ```sh
 make flatpak-deps
@@ -247,7 +247,7 @@ Windows JVM packages include `jdk.accessibility` so Windows can load Java Access
 | OS | CDS cache |
 | --- | --- |
 | Linux | `$XDG_CACHE_HOME/meld`, default `~/.cache/meld` |
-| macOS | `~/Library/Caches/com.meld.desktop` |
+| macOS | `~/Library/Caches/com.ala.desktop` |
 | Windows | `%LOCALAPPDATA%/Meld/cache` |
 
 Archives stay outside read-only app mounts and installation directories. On Windows, both portable ZIP and installer launchers use `%LOCALAPPDATA%`, which [JDK 25's launcher expands](https://github.com/openjdk/jdk/blob/jdk-25-ga/src/jdk.jpackage/share/native/applauncher/CfgFile.cpp). Close the app before removing a corrupt archive. An unwritable cache can cause a nonzero exit when HotSpot saves it at shutdown. Use `-Xlog:cds=info` to check archive mapping.

@@ -295,7 +295,7 @@ jobs:
           actual_sha256="$(shasum -a 256 "$cli")"
           [[ "${actual_sha256%% *}" == "$sha256" ]]
           chmod +x "$cli"
-          dsyms="iosApp/build/Meld.xcarchive/dSYMs"
+          dsyms="iosApp/build/Ala.xcarchive/dSYMs"
           find "$dsyms" -maxdepth 1 -name '*.dSYM' | grep -q . || { echo "No dSYMs in $dsyms" >&2; exit 1; }
           "$cli" debug-files upload \
             --org "$SENTRY_ORG" \
@@ -309,7 +309,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7 / v4
         with:
           name: ${{ inputs.artifact-name }}
-          path: dist/Meld.ipa
+          path: dist/Ala.ipa
           if-no-files-found: error
           retention-days: 4
 
@@ -318,4 +318,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           STAGING_RELEASE_TAG: ${{ inputs.staging-release-tag }}
-        run: gh release upload "$STAGING_RELEASE_TAG" dist/Meld.ipa --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$STAGING_RELEASE_TAG" dist/Ala.ipa --clobber --repo "$GITHUB_REPOSITORY"

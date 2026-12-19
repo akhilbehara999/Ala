@@ -10,7 +10,7 @@ import datetime
 import json
 from pathlib import Path
 
-BUNDLE_ID = "com.meld.app"
+BUNDLE_ID = "com.ala.app"
 MIN_OS_VERSION = "15.0"
 
 

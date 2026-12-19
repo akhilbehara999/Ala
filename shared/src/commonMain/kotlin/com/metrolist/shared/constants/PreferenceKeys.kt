@@ -295,3 +295,6 @@ val MeldSpotifyLikesAccountKey = "meldSpotifyLikesAccount"
 val MeldSpotifyLikesFingerprintKey = "meldSpotifyLikesFingerprint"
 val MeldSpotifyLikesSyncedAtKey = "meldSpotifyLikesSyncedAt"
 val MeldEasterEggUnlockedKey = "meldEasterEggUnlocked"
+
+val AlaRecentLanguagesKey = "alaRecentLanguages"
+val AlaDiscoveredSongLanguagesKey = "alaDiscoveredSongLanguages"

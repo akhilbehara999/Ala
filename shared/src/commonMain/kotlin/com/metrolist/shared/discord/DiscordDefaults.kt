@@ -12,7 +12,7 @@ object DiscordDefaults {
     const val BUTTON1_LABEL = "Listen on YouTube Music"
     const val BUTTON1_URL_TEMPLATE = "{song.url}"
 
-    const val BUTTON2_LABEL = "Visit Meld"
+    const val BUTTON2_LABEL = "Visit Ala"
     const val BUTTON2_URL = "https://github.com/FrancescoGrazioso/Meld"
 
     const val STATE_TEMPLATE = "{artist.name}"

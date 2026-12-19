@@ -24,7 +24,7 @@ class ExperimentTest(unittest.TestCase):
             self.assertTrue(Path(env["TMPDIR"]).is_relative_to(profile))
             for kind in ("CONFIG", "DATA", "CACHE", "STATE"):
                 self.assertTrue(Path(env[f"XDG_{kind}_HOME"]).is_relative_to(profile))
-            config = profile / "config/meld/settings.properties"
+            config = profile / "config/ala/settings.properties"
             self.assertIn("sentryEnabled=false", config.read_text())
             config.write_text("saved=true\n")
             run.environment(profile)

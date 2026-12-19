@@ -148,7 +148,7 @@ class LyricsTranslationClient(
     ) {
         if (!isOpenCodeGoRequest(provider, url)) return
         header("x-opencode-session", openCodeSessionId)
-        header("User-Agent", "Meld")
+        header("User-Agent", "Ala")
     }
 
     suspend fun translateLyricsLines(
@@ -600,7 +600,7 @@ class LyricsTranslationClient(
             applyHeaders = {
                 if (apiKey.isNotBlank()) header("Authorization", "Bearer ${apiKey.trim()}")
                 header("HTTP-Referer", "https://github.com/FrancescoGrazioso/Meld")
-                header("X-Title", "Meld")
+                header("X-Title", "Ala")
                 applyOpenCodeGoHeaders(provider, url)
             },
         )

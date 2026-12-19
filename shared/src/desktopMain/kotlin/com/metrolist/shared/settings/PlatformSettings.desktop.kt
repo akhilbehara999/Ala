@@ -47,15 +47,15 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 import com.russhwolf.settings.Settings as KmpSettings
 
-private const val APP_DIR_NAME = "meld"
+private const val APP_DIR_NAME = "ala"
 private const val SETTINGS_FILE_NAME = "settings.properties"
 private const val SECRETS_FILE_NAME = "secrets.properties"
 private const val WINDOWS_SECRET_ENTROPY = "MetrolistDesktopSecretsV1"
 // Meld: its own keychain entry. With Metrolist's name the two apps shared one key, and losing it signed both out.
-private const val MAC_KEYCHAIN_KEY_SERVICE = "com.meld.desktop.encryption-key-v1"
+private const val MAC_KEYCHAIN_KEY_SERVICE = "com.ala.desktop.encryption-key-v1"
 private const val MAC_KEYCHAIN_KEY_ACCOUNT = "desktop-secrets"
 // Meld: it never had an entry of the old kind, and Metrolist's is not Meld's to bring in and delete.
-private const val MAC_LEGACY_KEYCHAIN_SERVICE = "com.meld.desktop"
+private const val MAC_LEGACY_KEYCHAIN_SERVICE = "com.ala.desktop"
 private const val MAC_SECRET_KEY_BYTES = 32
 private const val MAC_GCM_NONCE_BYTES = 12
 private val MAC_ENCRYPTED_FILE_MAGIC = byteArrayOf(0x4d, 0x4c, 0x53, 0x4b, 0x31)
@@ -999,9 +999,9 @@ internal class LinuxSecretServiceStore(
         val attributes =
             listOf(
                 "service",
-                "com.meld.desktop",
+                "com.ala.desktop",
                 "schema",
-                "meld-settings",
+                "ala-settings",
                 "account",
                 PortableMode.id?.let { "desktop-secrets-portable-$it" } ?: "desktop-secrets",
             )

@@ -194,11 +194,11 @@ jobs:
         run: |
           set -euo pipefail
           cd release-assets
-          for required in Meld.apk Meld-Desktop-Windows.zip; do
+          for required in Ala.apk Ala-Desktop-Windows.zip; do
             test -s "$required" || { echo "Missing release asset: $required" >&2; exit 1; }
           done
           # Meld 0.8 and earlier with Google Cast only update from this name; the app has one variant now.
-          cp Meld.apk Meld-with-Google-Cast.apk
+          cp Ala.apk Ala-with-Google-Cast.apk
           sha256sum -- * > SHA256SUMS
           {
             echo "## Release assets"

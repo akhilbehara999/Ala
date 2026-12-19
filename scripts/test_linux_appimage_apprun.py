@@ -21,14 +21,14 @@ class AppRunTest(unittest.TestCase):
         self.image = self.root / 'Metrolist space % " $ ` \\.AppImage'
         self.image.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > "$TEST_LAUNCH_LOG"\n')
         self.image.chmod(0o755)
-        shutil.copyfile(self.image, self.app / 'bin/Meld')
-        (self.app / 'bin/Meld').chmod(0o755)
-        (self.app / 'meld-music.desktop').write_text(
-            '[Desktop Entry]\nType=Application\nName=Meld\nExec=Meld %u\n'
-            'Icon=meld-music\nStartupWMClass=meld-music\nTerminal=false\n'
+        shutil.copyfile(self.image, self.app / 'bin/Ala')
+        (self.app / 'bin/Ala').chmod(0o755)
+        (self.app / 'ala-music.desktop').write_text(
+            '[Desktop Entry]\nType=Application\nName=Ala\nExec=Ala %u\n'
+            'Icon=ala-music\nStartupWMClass=ala-music\nTerminal=false\n'
             'MimeType=x-scheme-handler/metrolist;x-scheme-handler/meld-auth;\n'
         )
-        (self.app / 'meld-music.png').write_bytes(b'icon')
+        (self.app / 'ala-music.png').write_bytes(b'icon')
         self.data = self.root / 'user data'
         self.log = self.root / 'launched'
         self.env = {
@@ -48,11 +48,11 @@ class AppRunTest(unittest.TestCase):
 
     def test_pin_relaunches_after_mount_is_removed_and_keeps_uri_arguments(self):
         self.launch()
-        entry = self.data / 'applications/meld-music.desktop'
+        entry = self.data / 'applications/ala-music.desktop'
         self.assertTrue(entry.is_file())
-        self.assertEqual(b'icon', (self.data / 'icons/hicolor/512x512/apps/meld-music.png').read_bytes())
+        self.assertEqual(b'icon', (self.data / 'icons/hicolor/512x512/apps/ala-music.png').read_bytes())
         self.assertNotIn(str(self.app), entry.read_text())
-        self.assertIn('StartupWMClass=meld-music\n', entry.read_text())
+        self.assertIn('StartupWMClass=ala-music\n', entry.read_text())
         shutil.rmtree(self.app)
         self.log.unlink()
         if not shutil.which('gio'):
@@ -68,7 +68,7 @@ class AppRunTest(unittest.TestCase):
     def test_respects_system_package_desktop_entry(self):
         directory = Path(self.env['XDG_DATA_DIRS']) / 'applications'
         directory.mkdir(parents=True)
-        (directory / 'meld-music.desktop').write_text('system entry')
+        (directory / 'ala-music.desktop').write_text('system entry')
         self.launch()
         self.assertFalse(self.data.exists())
 
@@ -80,7 +80,7 @@ class AppRunTest(unittest.TestCase):
     def test_relative_data_home_uses_home_and_relaunch_updates_moved_image(self):
         self.env['XDG_DATA_HOME'] = 'relative'
         self.launch()
-        entry = Path(self.env['HOME']) / '.local/share/applications/meld-music.desktop'
+        entry = Path(self.env['HOME']) / '.local/share/applications/ala-music.desktop'
         self.assertTrue(entry.is_file())
         moved = self.root / 'moved.AppImage'
         self.image.rename(moved)
@@ -132,8 +132,8 @@ class AppRunTest(unittest.TestCase):
     def test_opt_out_does_not_remove_existing_metrolist_entry(self):
         applications = self.data / 'applications'
         applications.mkdir(parents=True)
-        existing = applications / 'meld-music.desktop'
-        content = b'X-Meld-AppImage=true\n'
+        existing = applications / 'ala-music.desktop'
+        content = b'X-Ala-AppImage=true\n'
         existing.write_bytes(content)
 
         self.env['DESKTOPINTEGRATION'] = 'appimaged'

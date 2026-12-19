@@ -44,6 +44,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,6 +66,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.meld.discovery.IndianMusicShelves
 import com.metrolist.android.LocalMiniPlayerBottomInset
 import com.metrolist.android.LocalStartupPresentation
 import com.metrolist.android.playback.LocalPlayerConnection
@@ -181,6 +183,7 @@ fun HomeScreen(
     var showSpeedDialSurpriseMenu by remember { mutableStateOf(false) }
     val authManager = remember { AuthManager() }
     var isRefreshing by remember { mutableStateOf(false) }
+    var indiaRefreshCount by remember { mutableIntStateOf(0) }
     val showTopRefreshIndicator = isRefreshing || uiState.isRefreshing
     val isTv = LocalIsTv.current
     var showFloatingActions by remember { mutableStateOf(true) }
@@ -290,11 +293,21 @@ fun HomeScreen(
                     }.focusGroup()
                     .focusRestorer(),
             header = { horizontalShelves ->
+                if (selectedChip == null && !isOffline) {
+                    item(key = "ala_indian_music") {
+                        IndianMusicShelves(
+                            refreshCount = indiaRefreshCount,
+                            onItemClick = onHomeItemClick,
+                            onShowMenu = { selectedMenuItem = it },
+                        )
+                    }
+                }
                 if (isTv) {
                     item(key = "tv_refresh") {
                         Button(
                             onClick = {
                                 isRefreshing = true
+                                indiaRefreshCount++
                                 viewModel.shared.refresh { isRefreshing = false }
                             },
                             enabled = rootActive && !showTopRefreshIndicator,
@@ -370,6 +383,7 @@ fun HomeScreen(
                 isRefreshing = isRefreshing,
                 onRefresh = {
                     isRefreshing = true
+                    indiaRefreshCount++
                     viewModel.shared.refresh { isRefreshing = false }
                 },
                 state = pullToRefreshState,

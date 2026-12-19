@@ -585,6 +585,13 @@ val generateBuildConfig =
                 .asFile
 
         inputs.files(localPropertiesFile)
+        val alaReleaseRepository =
+            providers
+                .gradleProperty("alaReleaseRepository")
+                .orElse(providers.environmentVariable("GITHUB_REPOSITORY"))
+                .filter { it.matches(Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")) && !it.equals("FrancescoGrazioso/Meld", ignoreCase = true) }
+                .orElse("")
+        inputs.property("alaReleaseRepository", alaReleaseRepository)
 
         val lastFmKey =
             providers
@@ -711,6 +718,7 @@ val generateBuildConfig =
                     const val SENTRY_DSN = "${inputs.properties["sentryDsn"]}"
                     const val LYPRIO_BASE_URL = "${inputs.properties["lyprioBaseUrl"]}"
                     const val LYPRIO_HMAC_KEY = "${inputs.properties["lyprioHmacKey"]}"
+                    const val ALA_RELEASE_REPOSITORY = "${inputs.properties["alaReleaseRepository"]}"
                     const val APP_VERSION = "${inputs.properties["appVersion"]}"
                     const val SOURCE_REVISION = "${inputs.properties["sourceRevision"]}"
                     const val BUNDLED_LANGUAGE_TAGS = "${inputs.properties["bundledLanguageTags"]}"

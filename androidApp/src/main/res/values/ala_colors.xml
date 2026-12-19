@@ -1,0 +1,10 @@
+<resources>
+    <color name="ala_icon_background">#6A052D</color>
+    <color name="ala_icon_amber">#5b2b0b</color>
+    <color name="ala_icon_crimson">#770520</color>
+    <color name="ala_icon_monochrome">#191919</color>
+    <color name="ala_icon_rainbows">#303160</color>
+    <color name="ala_icon_violet">#3a1b66</color>
+    <color name="ala_icon_legacy">#32113f</color>
+    <color name="ala_icon_easter_egg">#103d47</color>
+</resources>

@@ -89,7 +89,7 @@ jobs:
           const (
               TargetVersion = "$env:APP_VERSION"
               ReleaseTag = "v$env:APP_VERSION"
-              DesktopAssetName = "Meld-Desktop-Windows.zip"
+              DesktopAssetName = "Ala-Desktop-Windows.zip"
               RepositoryOwner = "$owner"
               RepositoryName = "$name"
           )
@@ -117,7 +117,7 @@ jobs:
         run: >-
           go run github.com/akavel/rsrc@v0.10.2
           -arch amd64
-          -manifest MeldManager.exe.manifest
+          -manifest AlaManager.exe.manifest
           -ico ../desktopApp/src/desktopMain/resources/logo.ico
           -o rsrc_windows_amd64.syso
 
@@ -126,22 +126,22 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path dist | Out-Null
-          go build -trimpath -ldflags "-s -w -H=windowsgui" -o "dist/meld-installer-windows-x64-$env:APP_VERSION.exe" .
+          go build -trimpath -ldflags "-s -w -H=windowsgui" -o "dist/ala-installer-windows-x64-$env:APP_VERSION.exe" .
 
       - name: Install, repair and uninstall end to end
         if: inputs.run-verification
         working-directory: manager-source
         shell: pwsh
         run: |
-          $env:MELD_MANAGER_E2E_BINARY = (Resolve-Path "dist/meld-installer-windows-x64-$env:APP_VERSION.exe").Path
-          $env:MELD_MANAGER_E2E_PAYLOAD = $env:PORTABLE_PAYLOAD
-          $env:MELD_MANAGER_E2E_VERSION = $env:APP_VERSION
+          $env:ALA_MANAGER_E2E_BINARY = (Resolve-Path "dist/ala-installer-windows-x64-$env:APP_VERSION.exe").Path
+          $env:ALA_MANAGER_E2E_PAYLOAD = $env:PORTABLE_PAYLOAD
+          $env:ALA_MANAGER_E2E_VERSION = $env:APP_VERSION
           go test -run TestEndToEndInstallUpdateAndUninstall -count=1 -v .
 
       - name: Upload manager artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ${{ inputs.artifact-name }}
-          path: manager-source/dist/meld-installer-windows-x64-${{ env.APP_VERSION }}.exe
+          path: manager-source/dist/ala-installer-windows-x64-${{ env.APP_VERSION }}.exe
           if-no-files-found: error
           retention-days: 4

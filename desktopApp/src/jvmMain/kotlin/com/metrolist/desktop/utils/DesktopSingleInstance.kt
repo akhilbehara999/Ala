@@ -134,7 +134,7 @@ internal class SingleInstanceLock(
 object DesktopSingleInstance {
     private val lock =
         SingleInstanceLock(
-            directory = XdgUtils.getXdgStateHome().toPath().resolve("meld"),
+            directory = XdgUtils.getXdgStateHome().toPath().resolve("ala"),
             identifier = "meld",
         )
     private val pendingPayloads = ConcurrentLinkedQueue<String>()

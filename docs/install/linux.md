@@ -40,7 +40,7 @@ Nothing publishes Meld to a package manager yet. The `metrolist` packages of Hom
 The repository keeps recipes a maintainer can adopt, none of them published:
 
 - **Arch Linux:** `meld-music-bin`, which repackages the release AppImages, and `meld-music-git`, which builds from source. See the [Arch package notes](../../packaging/aur/README.md).
-- **Flatpak:** a manifest for a local build, `flatpak/com.meld.desktop.yaml`. Inside its sandbox the download folder can only be Downloads or Music. See [distribution](../distribution.md#flatpak).
+- **Flatpak:** a manifest for a local build, `flatpak/com.ala.desktop.yaml`. Inside its sandbox the download folder can only be Downloads or Music. See [distribution](../distribution.md#flatpak).
 
 ### Nix
 

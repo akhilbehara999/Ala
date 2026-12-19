@@ -22,7 +22,7 @@ import io.sentry.SentryLevel
 import io.sentry.SentryOptions
 import io.sentry.protocol.SentryId
 
-internal fun desktopSentryRelease(version: String): String = "com.meld.desktop@$version"
+internal fun desktopSentryRelease(version: String): String = "com.ala.desktop@$version"
 
 object SentryManager {
     // Even Sentry.isEnabled() loads the SDK; keep opted-out sessions independent of it.

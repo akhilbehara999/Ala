@@ -7,7 +7,7 @@ import re
 import shutil
 from pathlib import Path
 
-APK_NAMES = {"debug": "meld-android-{version}-debug.apk", "release": "Meld.apk", "izzy": "Meld-izzy.apk"}
+APK_NAMES = {"debug": "ala-android-{version}-debug.apk", "release": "Ala.apk", "izzy": "Ala-izzy.apk"}
 
 
 def collect(apk_dir: Path, destination: Path, version: str, variant: str) -> None:

@@ -110,7 +110,7 @@ object ListenBrainz {
                             "additional_info",
                             buildJsonObject {
                                 put("duration_ms", seconds * 1000L)
-                                put("submission_client", "Meld")
+                                put("submission_client", "Ala")
                             },
                         )
                     }

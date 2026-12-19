@@ -17,7 +17,7 @@ REPOSITORY = "FrancescoGrazioso/Meld"
 
 def release_assets(version):
     return {
-        "WINDOWS": f"meld-installer-windows-x64-{version}.exe",
+        "WINDOWS": f"ala-installer-windows-x64-{version}.exe",
         "MACOS_ARM64": f"meld-desktop-macos-arm64-{version}.dmg",
         "MACOS_X64": f"meld-desktop-macos-x64-{version}.dmg",
         "LINUX_X64": f"meld-desktop-linux-x64-{version}.AppImage",

@@ -174,7 +174,7 @@ class AiModelCatalog(
                         timeout { requestTimeoutMillis = 20_000 }
                         if (preset.id == "OpenRouter" || url.contains("openrouter.ai")) {
                             header("HTTP-Referer", "https://github.com/FrancescoGrazioso/Meld")
-                            header("X-Title", "Meld")
+                            header("X-Title", "Ala")
                         }
                         if (apiKey.isNotBlank()) {
                             when (preset.protocol) {

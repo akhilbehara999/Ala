@@ -111,7 +111,7 @@ internal fun exportWebmOpus(
     }.getOrDefault(false)
 
 internal fun opusTagsPacket(metadata: AudioExportMetadata): ByteArray {
-    val vendor = "Meld".encodeToByteArray()
+    val vendor = "Ala".encodeToByteArray()
     val comments =
         buildList {
             add("TITLE=${metadata.title}")

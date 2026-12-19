@@ -36,7 +36,7 @@ on:
       architectures:
         description: JSON list of architectures to package, from x64 and arm64
         required: false
-        # Meld: x64 only until the ARM64 package, which builds the WebView from source, has been tried.
+        # Ala: x64 only until the ARM64 package, which builds the WebView from source, has been tried.
         default: '["x64"]'
         type: string
     secrets:
@@ -62,7 +62,7 @@ jobs:
       matrix:
         arch: ${{ fromJSON(inputs.architectures) }}
     env:
-      PACKAGE_ZIP: dist/${{ matrix.arch == 'arm64' && 'Meld-Desktop-Windows-arm64.zip' || 'Meld-Desktop-Windows.zip' }}
+      PACKAGE_ZIP: dist/${{ matrix.arch == 'arm64' && 'Ala-Desktop-Windows-arm64.zip' || 'Ala-Desktop-Windows.zip' }}
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -85,7 +85,7 @@ jobs:
             test -n "$SENTRY_AUTH_TOKEN" || { echo "SENTRY_AUTH_TOKEN is required when Sentry upload is enabled" >&2; exit 1; }
           fi
 
-      # Meld: GitHub's Windows image leaves Chocolatey's NASM off the PATH of the job that installs it.
+      # Ala: GitHub's Windows image leaves Chocolatey's NASM off the PATH of the job that installs it.
       - name: Put NASM on the PATH
         if: runner.os == 'Windows'
         shell: pwsh
@@ -177,7 +177,7 @@ jobs:
           SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
         run: |
           set -euo pipefail
-          rm -f "$PACKAGE_ZIP" dist/Meld-Desktop-Windows.zip
+          rm -f "$PACKAGE_ZIP" dist/Ala-Desktop-Windows.zip
           verification=()
           if [[ '${{ inputs.run-verification }}' == 'true' ]]; then
             verification+=(:desktopApp:jvmTest)
@@ -189,8 +189,8 @@ jobs:
             -Pmetrolist.desktop.arch=${{ matrix.arch == 'arm64' && 'aarch64' || 'x86_64' }} \
             --no-daemon \
             --no-configuration-cache
-          if [[ "dist/Meld-Desktop-Windows.zip" != "$PACKAGE_ZIP" ]]; then
-            mv dist/Meld-Desktop-Windows.zip "$PACKAGE_ZIP"
+          if [[ "dist/Ala-Desktop-Windows.zip" != "$PACKAGE_ZIP" ]]; then
+            mv dist/Ala-Desktop-Windows.zip "$PACKAGE_ZIP"
           fi
 
       # The artifact quota can be full, so failed test details go to the log.
@@ -225,11 +225,11 @@ jobs:
           $zip = [System.IO.Compression.ZipFile]::OpenRead((Resolve-Path $archive))
           try {
             $manifest = $zip.Entries | Where-Object FullName -eq "install-manifest.json"
-            $launcher = $zip.Entries | Where-Object FullName -eq "Meld.exe"
+            $launcher = $zip.Entries | Where-Object FullName -eq "Ala.exe"
             $helper = @($zip.Entries | Where-Object { $_.FullName -match '(^|/)resources/(windows/)?metro-wv2-helper\.exe$' })
             $helperChecksum = @($zip.Entries | Where-Object { $_.FullName -match '(^|/)resources/(windows/)?metro-wv2-helper\.exe\.sha256$' })
             if ($null -eq $manifest) { throw "Portable ZIP is missing install-manifest.json" }
-            if ($null -eq $launcher) { throw "Portable ZIP is missing Meld.exe" }
+            if ($null -eq $launcher) { throw "Portable ZIP is missing Ala.exe" }
             if ($helper.Count -ne 1) { throw "Portable ZIP must contain exactly one Windows login helper, found $($helper.Count)" }
             if ($helperChecksum.Count -ne 1) { throw "Portable ZIP must contain exactly one Windows login helper checksum, found $($helperChecksum.Count)" }
             $jvm = $zip.Entries | Where-Object { $_.FullName -match '(^|/)runtime/bin/server/jvm\.dll$' }

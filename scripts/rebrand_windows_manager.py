@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Turns a checkout of MetrolistGroup/MetrolistManager into Meld's installer.
+"""Turns a checkout of MetrolistGroup/MetrolistManager into Ala's installer.
 
 The manager installs, updates, repairs and uninstalls the Windows desktop app, and every name it
 goes by is written in its source: the registry keys, the installation directory, the launcher, the
-release asset it downloads. Meld's desktop app looks for its own (see DesktopUpdateManager.kt), so
+release asset it downloads. Ala's desktop app looks for its own (see DesktopUpdateManager.kt), so
 the names are replaced before the build. Nothing else of the source changes.
 
 Usage: rebrand_windows_manager.py <manager-source-directory>
@@ -20,29 +20,29 @@ KEPT = "\x00module\x00"
 
 # In this order: the longer names first.
 REPLACEMENTS = (
-    ("Metrolist-Desktop-windows.zip", "Meld-Desktop-Windows.zip"),
+    ("Metrolist-Desktop-windows.zip", "Ala-Desktop-Windows.zip"),
     ("MetrolistGroup", "FrancescoGrazioso"),
-    ("Metrolist", "Meld"),
-    ("metrolist", "meld"),
-    ("METROLIST", "MELD"),
+    ("Metrolist", "Ala"),
+    ("metrolist", "ala"),
+    ("METROLIST", "ALA"),
 )
 
 # What the desktop app and the release read, by the file that writes it. A manager whose source
 # has moved on from the pinned commit fails here instead of building an installer the app ignores.
 EXPECTED = {
-    "internal/buildconfig/validate.go": ('"Meld-Desktop-Windows.zip"',),
-    "internal/installer/installer.go": ('"MeldManager.exe"', '"com.meld.desktop"', '"Meld.exe"'),
-    "internal/payload/payload.go": ('"com.meld.desktop"', '"Meld.exe"'),
+    "internal/buildconfig/validate.go": ('"Ala-Desktop-Windows.zip"',),
+    "internal/installer/installer.go": ('"AlaManager.exe"', '"com.ala.desktop"', '"Ala.exe"'),
+    "internal/payload/payload.go": ('"com.ala.desktop"', '"Ala.exe"'),
     "internal/winplatform/platform_windows.go": (
-        r"`Software\Meld\Desktop`",
-        r"`Software\Microsoft\Windows\CurrentVersion\Uninstall\Meld`",
-        '"Programs", "Meld"',
-        '"Meld.lnk"',
-        '"DisplayName":          "Meld Desktop"',
+        r"`Software\Ala\Desktop`",
+        r"`Software\Microsoft\Windows\CurrentVersion\Uninstall\Ala`",
+        '"Programs", "Ala"',
+        '"Ala.lnk"',
+        '"DisplayName":          "Ala Desktop"',
         '"Publisher":            "FrancescoGrazioso"',
-        # Only Meld's own data is removed with --purge-data, never Metrolist's.
-        '"meld"',
-        'filepath.Join(localAppData, "Meld", "WebView2")',
+        # Only Ala's own data is removed with --purge-data, never Metrolist's.
+        '"ala"',
+        'filepath.Join(localAppData, "Ala", "WebView2")',
     ),
 }
 
@@ -81,8 +81,8 @@ def main() -> int:
         path = root / name
         text = path.read_text(encoding="utf-8") if path.is_file() else ""
         problems += [f"{name}: {item} is not there" for item in wanted if item not in text]
-    if not (root / "MeldManager.exe.manifest").is_file():
-        problems.append("MeldManager.exe.manifest is not there")
+    if not (root / "AlaManager.exe.manifest").is_file():
+        problems.append("AlaManager.exe.manifest is not there")
 
     for problem in problems:
         print(problem, file=sys.stderr)

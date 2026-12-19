@@ -15,5 +15,5 @@ cask "meld-music" do
     strategy :github_latest
   end
 
-  app "Meld.app"
+  app "Ala.app"
 end

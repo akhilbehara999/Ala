@@ -19,7 +19,7 @@ Meld publishes no AltStore or SideStore source, so those tools do not update it 
 
 ## Signing and entitlements
 
-The source bundle ID is `com.meld.app`. Tools may rewrite it. The Xcode project defines the app and a WidgetKit extension. Both use the app group `group.com.meld.app` to share playback state. Re-sign both binaries with the same app group.
+The source bundle ID is `com.ala.app`. Tools may rewrite it. The Xcode project defines the app and a WidgetKit extension. Both use the app group `group.com.ala.app` to share playback state. Re-sign both binaries with the same app group.
 
 `iosApp/Configuration/iosApp.entitlements` requests Associated Domains for `applinks:metrolist.cc`, the domain of Listen Together invitations, which Meld shares with Metrolist. `Info.plist` declares background audio and the `metrolist` and `meld-auth` URL schemes. A signing profile may omit Associated Domains; do not assume HTTPS invitations work after re-signing. See [invitation delivery](../listen-together.md#invitation-links).
 
