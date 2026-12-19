@@ -7,6 +7,16 @@
 
 Ala is an independent music app by [Ak](https://github.com/akhilbehara999), built on [Meld](https://github.com/FrancescoGrazioso/Meld). Browse music in 27 Indian languages, explore new albums, and play tracks from YouTube Music.
 
+<p align="center">
+  <a href="https://github.com/akhilbehara999/Ala/raw/refs/heads/main/assets/Ala-Telugu.mp4">
+    <img src="assets/ala-tour.gif" width="768" alt="Ala in Telugu — watch the 56-second Android tour">
+  </a>
+</p>
+
+**[తెలుగులో చూడండి · Watch the Telugu reel](https://github.com/akhilbehara999/Ala/raw/refs/heads/main/assets/Ala-Telugu.mp4)** · 56 seconds · MP4
+
+See how to find Telugu releases, play the Top 100, and install Ala from GitHub.
+
 ## Discover music
 
 - **Home** opens with Indian charts when available and a regional mix otherwise. Recent listening helps select a language for recommendations.
